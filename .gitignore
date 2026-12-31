@@ -1,0 +1,37 @@
+# ==============================================================================
+# Restricted / registration-required microdata (kept locally for full
+# out-of-the-box replication; excluded from Git per data-provider terms).
+# See README_*.txt inside each data/raw/ subfolder and root README.md.
+# ==============================================================================
+
+# IHDS-I & IHDS-II raw household microdata (ICPSR Studies 22626 & 36151)
+data/raw/ihds/*
+!data/raw/ihds/README_IHDS.txt
+
+# NFHS-4 raw Household Member Recode (DHS Program IAPR74FL.DTA, 1.67 GB)
+data/raw/nfhs4/*
+!data/raw/nfhs4/README_NFHS4.txt
+
+# Household / individual-level microdata files embedded in the authors'
+# JMCB MS 24-203 replication archive (IHDS, NSSO, and NFHS-4 microdata)
+data/raw/jmcb_replication/ihdsbank.dta
+data/raw/jmcb_replication/nss_mof.dta
+data/raw/jmcb_replication/MOFxNFHS4.dta
+
+# Large (>100 MB) public SHRUG v2.2 village/town DMSP-OLS file (1.31 GB)
+# Download from DEVdatalab / Harvard Dataverse; see data/raw/shrug/README_SHRUG.txt
+data/raw/shrug/dmsp_shrid.csv
+
+# Regenerated intermediate datasets (rebuilt from data/raw/ by code/03 & code/04)
+data/processed/*
+!data/processed/.gitkeep
+
+# Entire manuscript folder (excluded from Git; figures rebuilt into paper/figures/ by code/07)
+paper/
+
+# Archives, OS, and R artifacts
+*.zip
+.DS_Store
+.Rhistory
+.RData
+.Rproj.user/
