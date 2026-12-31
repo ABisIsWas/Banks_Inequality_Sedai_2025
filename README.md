@@ -26,16 +26,19 @@ Banks_Inequality_Sedai_2025/
 │   └── 07_diagnostic_plots.R                  # Rebuilds Figures 1–5 (6 PNG panels) into paper/figures/
 ├── data/
 │   ├── raw/
-│   │   ├── jmcb_replication/                  # PUBLIC district files & .do scripts included; 3 microdata-embedding .dta files gitignored
-│   │   │   ├── README_JMCB_ARCHIVE.txt        # Placement instructions for the 3 gitignored JMCB microdata files
+│   │   ├── jmcb_replication/                  # PUBLIC (included): complete official JMCB MS 24-203 archive
+│   │   │   ├── README_JMCB_ARCHIVE.txt        # Provenance note for the official JMCB archive
 │   │   │   ├── Data construction.do           # Authors' Stata data-construction script
 │   │   │   ├── Tables_replication.do          # Authors' Stata main tables script
 │   │   │   ├── appendix.do                    # Authors' Stata appendix tables script
 │   │   │   ├── Figures_replication.do         # Authors' Stata figures script
 │   │   │   ├── Readme file.docx               # Authors' original archive readme
 │   │   │   ├── ihdsdistrict.dta               # District-level IHDS panel (N = 371 districts x 2 waves)
+│   │   │   ├── ihdsbank.dta                   # Household-level IHDS panel (released in JMCB archive)
 │   │   │   ├── ihdsbank_perm_final.dta        # District-level LASSO-predicted permanent income panel
+│   │   │   ├── nss_mof.dta                    # Household-level NSS panel (released in JMCB archive)
 │   │   │   ├── MOFxNFHS4_dis.dta              # District-level NFHS-4 summary (N = 580 districts)
+│   │   │   ├── MOFxNFHS4.dta                  # NFHS-4 women's extract (released in JMCB archive)
 │   │   │   ├── Mergedfile_ICRISAT.dta         # ICRISAT district GDP panel (N = 305 districts, 2007–2013)
 │   │   │   ├── census_2001.dta                # Census 2001 district file (N = 581 districts)
 │   │   │   ├── census_2011.dta                # Census 2011 district migration file (N = 581 districts)
@@ -43,10 +46,7 @@ Banks_Inequality_Sedai_2025/
 │   │   │   ├── MOF_with_pc11codes.dta         # MOF-to-Census 2011 district crosswalk
 │   │   │   ├── IHDS_DIST11codes_updated.dta   # IHDS district code crosswalk
 │   │   │   ├── NFHS_DISTcodes_updated.dta     # NFHS-4 district code crosswalk
-│   │   │   ├── coordinates.dta, district2001.dta, district2001_1.dta, dndma3.dta
-│   │   │   ├── ihdsbank.dta                   # Gitignored (embeds restricted IHDS household microdata)
-│   │   │   ├── nss_mof.dta                    # Gitignored (embeds restricted NSS household microdata)
-│   │   │   └── MOFxNFHS4.dta                  # Gitignored (embeds restricted NFHS-4 women's microdata)
+│   │   │   └── coordinates.dta, district2001.dta, district2001_1.dta, dndma3.dta
 │   │   ├── shrug/                             # PUBLIC crosswalks & pc11 DMSP included; 1.31 GB dmsp_shrid.csv gitignored
 │   │   │   ├── README_SHRUG.txt               # Download instructions for SHRUG v2.2 dmsp_shrid.csv
 │   │   │   ├── shrid_pc01dist_key.dta         # Included: SHRID to Census 2001 district crosswalk
@@ -71,12 +71,11 @@ Banks_Inequality_Sedai_2025/
 
 | Dataset | Status in Repo | Source & Placement Instructions |
 |---|---|---|
-| **JMCB District-Level Files & Stata Scripts** | **Included** (`data/raw/jmcb_replication/`) | Official *JMCB* replication archive (`MS#24-203-Replication.zip`, Sedai et al., 2025). |
-| **JMCB Microdata-Embedding Files** (`ihdsbank.dta`, `nss_mof.dta`, `MOFxNFHS4.dta`) | **Gitignored** (`data/raw/jmcb_replication/`) | Embedded IHDS/NSS/NFHS-4 microdata from `MS#24-203-Replication.zip`. See `data/raw/jmcb_replication/README_JMCB_ARCHIVE.txt`. |
+| **Official JMCB Replication Archive** (all `.dta` & `.do` files) | **Included** (`data/raw/jmcb_replication/`) | Publicly released with Sedai et al. (2025), *JMCB* (`MS#24-203-Replication.zip`, DOI `10.1111/jmcb.70017`). |
 | **SHRUG v2.2 District Crosswalks & `dmsp_pc11dist.csv`** | **Included** (`data/raw/shrug/`) | Development Data Lab SHRUG v2.2 (CC-BY; Asher et al., 2021). |
-| **SHRUG v2.2 `dmsp_shrid.csv`** (1.31 GB) | **Gitignored** (`data/raw/shrug/`) | Public CC-BY download excluded due to GitHub's 100 MB limit. See `data/raw/shrug/README_SHRUG.txt`. |
+| **SHRUG v2.2 `dmsp_shrid.csv`** (1.2 GiB) | **Gitignored** (`data/raw/shrug/`) | Public CC-BY download excluded due to GitHub's 100 MB limit. See `data/raw/shrug/README_SHRUG.txt`. |
 | **Raw IHDS-I (2004–05) & IHDS-II (2011–12) Household TSVs** | **Gitignored** (`data/raw/ihds/`) | Free registration required at ICPSR ([Study 22626](https://www.icpsr.umich.edu/web/DSDR/studies/22626), [Study 36151](https://www.icpsr.umich.edu/web/DSDR/studies/36151)). See `data/raw/ihds/README_IHDS.txt`. |
-| **Raw NFHS-4 (2015–16) Household Member Recode (`IAPR74FL.DTA`)** | **Gitignored** (`data/raw/nfhs4/`) | Free registration required at [The DHS Program](https://dhsprogram.com/) (India 2015–16 PR file). See `data/raw/nfhs4/README_NFHS4.txt`. |
+| **Raw NFHS-4 (2015–16) Household Member Recode (`IAPR74FL.DTA`)** | **Gitignored** (`data/raw/nfhs4/`) | Free registration required at [The DHS Program](https://dhsprogram.com/) (India 2015–16 PR file, 1.6 GiB). See `data/raw/nfhs4/README_NFHS4.txt`. |
 
 All scripts guard optional/restricted raw inputs with `file.exists()` and print clear instructions if a gitignored file is absent.
 
@@ -94,11 +93,11 @@ All scripts guard optional/restricted raw inputs with `file.exists()` and print 
   ```
 - Optional (for compiling the local manuscript): `tectonic` or `pdflatex` + `bibtex`.
 
-### 2. Place Restricted / Large Raw Files
-1. Place `ihdsbank.dta`, `nss_mof.dta`, and `MOFxNFHS4.dta` in `data/raw/jmcb_replication/` (see `README_JMCB_ARCHIVE.txt`).
-2. Place `dmsp_shrid.csv` in `data/raw/shrug/` (see `README_SHRUG.txt`).
-3. Place `22626-0002-Data.tsv` and `36151-0002-Data.tsv` under `data/raw/ihds/` (see `README_IHDS.txt`).
-4. Place `IAPR74FL.DTA` in `data/raw/nfhs4/` (see `README_NFHS4.txt`).
+### 2. Place External / Large Raw Files (Optional for Core JMCB Audits)
+All official *JMCB* replication files (`data/raw/jmcb_replication/`) are included directly in this repository, so scripts `01`, `02`, `05`, and `06` (and the non-night-lights parts of `03`) run out of the box. To also rebuild the SHRUG night-lights reconstruction (`03`), the raw NFHS-4 601,509-household audit (`04`), and the raw IHDS-I/II price-scale cross-check (`02`):
+1. Place `dmsp_shrid.csv` in `data/raw/shrug/` (see `README_SHRUG.txt`).
+2. Place `22626-0002-Data.tsv` and `36151-0002-Data.tsv` under `data/raw/ihds/` (see `README_IHDS.txt`).
+3. Place `IAPR74FL.DTA` in `data/raw/nfhs4/` (see `README_NFHS4.txt`).
 
 ### 3. Run the Full Pipeline
 From the repository root:

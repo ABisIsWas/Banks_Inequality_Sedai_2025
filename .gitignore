@@ -12,12 +12,6 @@ data/raw/ihds/*
 data/raw/nfhs4/*
 !data/raw/nfhs4/README_NFHS4.txt
 
-# Household / individual-level microdata files embedded in the authors'
-# JMCB MS 24-203 replication archive (IHDS, NSSO, and NFHS-4 microdata)
-data/raw/jmcb_replication/ihdsbank.dta
-data/raw/jmcb_replication/nss_mof.dta
-data/raw/jmcb_replication/MOFxNFHS4.dta
-
 # Large (>100 MB) public SHRUG v2.2 village/town DMSP-OLS file (1.31 GB)
 # Download from DEVdatalab / Harvard Dataverse; see data/raw/shrug/README_SHRUG.txt
 data/raw/shrug/dmsp_shrid.csv
